@@ -1,0 +1,442 @@
+/*
+Theme Name: Cashluom
+Theme URI: https://cashluom.online/
+Author: Jules for Cashluom
+Author URI: https://cashluom.online/
+Description: A clean, modern financial tools theme built from scratch.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: cashluom
+Tags: blog, custom-background, custom-logo, custom-menu, featured-images, block-styles, accessibility-ready
+*/
+
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+# Root & Variables
+# Base & Typography
+# Layout & Utilities
+# Header & Navigation
+# Footer
+# Blog Grid & Cards
+# Single Post
+# Forms & Buttons
+# Accessibility & Defensive CSS
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Root & Variables
+--------------------------------------------------------------*/
+:root {
+	--color-primary: #0D5B4F;
+	--color-accent: #F2C200;
+	--color-text-dark: #0F172A;
+	--color-text-muted: #475569;
+	--color-border: #E5E7EB;
+	--color-white: #FFFFFF;
+	--color-bg-light: #F8FAFC;
+
+	--font-family-body: 'Inter', sans-serif;
+	--font-family-heading: 'Poppins', sans-serif;
+
+	--font-weight-normal: 400;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	--border-radius: 16px;
+	--shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+	--shadow-focus: 0 0 0 3px rgba(242, 194, 0, 0.6);
+
+	--container-width: 1140px;
+	--container-padding: 1.5rem;
+}
+
+/*--------------------------------------------------------------
+# Base & Typography
+--------------------------------------------------------------*/
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	font-family: var(--font-family-body);
+	font-weight: var(--font-weight-normal);
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--color-text-dark);
+	background-color: var(--color-white);
+	margin: 0;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-family-heading);
+	font-weight: var(--font-weight-bold);
+	line-height: 1.3;
+	margin: 0 0 1rem;
+	color: var(--color-text-dark);
+}
+
+p {
+	margin: 0 0 1.5rem;
+}
+
+a {
+	color: var(--color-primary);
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+a:hover {
+	text-decoration: underline;
+	color: #083a31; /* Darker primary */
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+/*--------------------------------------------------------------
+# Layout & Utilities
+--------------------------------------------------------------*/
+.container {
+	max-width: var(--container-width);
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: var(--container-padding);
+	padding-right: var(--container-padding);
+}
+
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+/*--------------------------------------------------------------
+# Header & Navigation
+--------------------------------------------------------------*/
+.site-header {
+	padding: 1rem 0;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.site-header .container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.site-branding {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.site-logo {
+    height: 40px;
+    width: auto;
+}
+
+.site-title {
+	font-size: 1.5rem;
+	font-weight: var(--font-weight-bold);
+	margin: 0;
+	color: var(--color-text-dark);
+}
+
+.site-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.main-navigation ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.main-navigation a {
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text-muted);
+}
+
+.main-navigation .current-menu-item > a {
+	color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+    .site-header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .main-navigation ul {
+        justify-content: center;
+    }
+}
+
+
+/*--------------------------------------------------------------
+# Footer
+--------------------------------------------------------------*/
+.site-footer {
+	background-color: var(--color-bg-light);
+	padding: 2.5rem 0;
+	margin-top: 4rem;
+	border-top: 1px solid var(--color-border);
+	text-align: center;
+	color: var(--color-text-muted);
+}
+
+.site-footer .container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-menu a {
+    color: var(--color-text-muted);
+}
+
+
+/*--------------------------------------------------------------
+# Blog Grid & Cards
+--------------------------------------------------------------*/
+.blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 2.5rem;
+}
+
+.blog-badge {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+    padding: 0.5rem 1rem;
+    background-color: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    color: var(--color-text-dark);
+}
+
+.post-grid {
+	display: grid;
+	gap: 2rem;
+}
+
+@media (min-width: 768px) {
+	.post-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 1024px) {
+	.post-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.card {
+	background-color: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-soft);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.card-image {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.card-content {
+	padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-category {
+	display: inline-block;
+	font-size: 0.875rem;
+	font-weight: var(--font-weight-semibold);
+	margin-bottom: 0.75rem;
+	color: var(--color-primary);
+}
+
+.card-title {
+	font-size: 1.25rem;
+	margin: 0 0 0.5rem;
+}
+
+.card-title a {
+    color: inherit;
+    text-decoration: none;
+}
+.card-title a:hover {
+    color: var(--color-primary);
+}
+
+.card-excerpt {
+	color: var(--color-text-muted);
+	font-size: 1rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.card-meta {
+	font-size: 0.875rem;
+	color: var(--color-text-muted);
+	margin-bottom: 1.5rem;
+}
+
+.card-footer {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+}
+
+.card-read-more {
+	font-weight: var(--font-weight-semibold);
+}
+
+/* Pagination */
+.pagination {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: space-between;
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/*--------------------------------------------------------------
+# Single Post
+--------------------------------------------------------------*/
+.single-post-header {
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.single-post-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.single-post-meta {
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+}
+
+.single-post-thumbnail {
+    margin-bottom: 2rem;
+    border-radius: var(--border-radius);
+}
+
+.post-content {
+    max-width: 720px;
+    margin: 0 auto;
+}
+.post-content h2 { margin-top: 2.5em; }
+.post-content h3 { margin-top: 2em; }
+.post-content figure { margin: 2rem 0; }
+.post-content figcaption { text-align: center; font-size: 0.9rem; color: var(--color-text-muted); }
+
+/*--------------------------------------------------------------
+# Forms & Buttons
+--------------------------------------------------------------*/
+.btn {
+	display: inline-block;
+	padding: 0.75rem 1.5rem;
+	font-family: var(--font-family-body);
+	font-size: 1rem;
+	font-weight: var(--font-weight-semibold);
+	border-radius: 8px;
+	text-align: center;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: all 0.2s ease;
+}
+
+.btn-primary {
+	background-color: var(--color-primary);
+	color: var(--color-white);
+	border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+	background-color: #0a4d43;
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text-dark);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/*--------------------------------------------------------------
+# Accessibility & Defensive CSS
+--------------------------------------------------------------*/
+/* High-contrast focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+	outline: none;
+	box-shadow: var(--shadow-focus);
+}
+
+/* Defensive CSS to hide any auth/account links from plugins */
+.login-link, .signup-link, .account-link,
+a[href*="wp-login"], a[href*="wp-admin"] {
+    display: none !important;
+}
+
+.site-header a[href*="wp-login"], .site-header a[href*="wp-admin"] {
+    display: none !important;
+}

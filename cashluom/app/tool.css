@@ -1,0 +1,99 @@
+/**
+ * Styles for the Debt Roadmap Tool on page-tool.php
+ */
+
+.tool-container {
+    max-width: 800px; /* Narrower container for the tool */
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+#debt-roadmap-tool {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+#loan-list .loan-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+}
+
+.loan-inputs {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.loan-inputs label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-muted);
+}
+
+.btn-remove-loan {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 99px;
+}
+.btn-remove-loan:hover {
+    color: var(--color-text-dark);
+    background-color: var(--color-border);
+}
+
+.btn-remove-loan:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.btn-remove-loan:disabled:hover {
+    background-color: transparent;
+}
+
+
+.tool-actions {
+    text-align: center;
+}
+
+.tool-controls {
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tool-controls label {
+    font-weight: var(--font-weight-semibold);
+}
+
+.tool-results {
+    padding: 1.5rem;
+    background-color: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    min-height: 100px;
+}
+.tool-results h3 {
+    margin-top: 0;
+}
